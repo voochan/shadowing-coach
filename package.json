@@ -1,0 +1,17 @@
+{
+  "name": "shadowing-coach",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "idb-keyval": "^6.2.1",
+    "microsoft-cognitiveservices-speech-sdk": "^1.53.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

@@ -1,0 +1,80 @@
+/* 夜のスタジオ風：深い紺に青・青緑・紫の光と波形、すりガラスのカード */
+:root {
+  color-scheme: dark;
+  --bg: #070b1a;
+  --card: rgba(255, 255, 255, 0.06);
+  --text: #eef1f7;
+  --muted: #9aa6c2;
+  --line: rgba(255, 255, 255, 0.12);
+  --accent: #4c8dff;
+  --ok: #4ac26b;
+  --weak: #ffb547;
+  --miss: #ff6b6b;
+  --missbg: rgba(255, 107, 107, 0.16);
+  --weakbg: rgba(255, 181, 71, 0.16);
+}
+html { background: #070b1a; }
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -2;
+  background:
+    radial-gradient(60% 45% at 15% 0%, rgba(76, 141, 255, 0.35), transparent 70%),
+    radial-gradient(50% 40% at 100% 30%, rgba(0, 209, 178, 0.22), transparent 70%),
+    radial-gradient(70% 50% at 50% 110%, rgba(124, 92, 255, 0.28), transparent 70%),
+    linear-gradient(180deg, #0a1230 0%, #070b1a 60%, #050812 100%);
+}
+body::after {
+  content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: 42vh; z-index: -1; opacity: 0.5; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-width='1.5'%3E%3Cpath stroke='%234c8dff' d='M0 150 C100 60 200 240 300 150 S500 60 600 150 S800 240 900 150 S1100 60 1200 150'/%3E%3Cpath stroke='%2300d1b2' stroke-opacity='.8' d='M0 170 C100 90 200 250 300 170 S500 90 600 170 S800 250 900 170 S1100 90 1200 170'/%3E%3Cpath stroke='%237c5cff' stroke-opacity='.6' d='M0 195 C120 130 220 260 330 195 S540 130 650 195 S860 260 970 195 S1120 130 1200 195'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  -webkit-mask: linear-gradient(transparent, #000 60%); mask: linear-gradient(transparent, #000 60%);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; color: var(--text); }
+body { background: transparent; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 24px);
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 640px; margin: 0 auto; padding: 12px 14px; }
+header.bar { display: flex; align-items: center; gap: 8px; padding: 8px 0 12px; }
+header.bar h1 { font-size: 20px; margin: 0; flex: 1; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25); }
+.muted { color: var(--muted); font-size: 13px; }
+button, .btn {
+  appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--text);
+  border-radius: 10px; padding: 10px 14px; font-size: 15px; font-weight: 600; cursor: pointer;
+  min-height: 44px; background: rgba(255, 255, 255, 0.08);
+}
+button.primary { background: linear-gradient(135deg, #4c8dff, #7c5cff); border-color: transparent; color: #fff; }
+button.danger { color: var(--miss); }
+button.rec { background: linear-gradient(135deg, #ff5f6d, #ff9a5a); border-color: transparent; color: #fff; box-shadow: 0 6px 20px rgba(255, 95, 109, 0.35); }
+button:disabled { opacity: 0.5; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.grow { flex: 1; }
+input[type='text'], input[type='password'], textarea, select {
+  width: 100%; font-size: 16px; padding: 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text);
+}
+option { background: #0a1230; color: #eef1f7; }
+textarea { min-height: 180px; }
+label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+.list-item { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.list-item:last-child { border-bottom: 0; }
+.seg-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; }
+.seg-tabs button { padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+.seg-tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.script { font-size: 18px; line-height: 1.7; }
+.script.hidden { filter: blur(7px); user-select: none; }
+.w-missing { color: var(--miss); background: var(--missbg); border-radius: 4px; text-decoration: line-through; }
+.w-weak { color: var(--weak); background: var(--weakbg); border-radius: 4px; }
+.scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+.scores div { background: rgba(255, 255, 255, 0.06); border-radius: 10px; padding: 8px 2px; }
+.scores b { display: block; font-size: 22px; }
+.scores span { font-size: 11px; color: var(--muted); }
+.feedback { white-space: pre-wrap; font-size: 15px; }
+.err { color: var(--miss); font-size: 14px; white-space: pre-wrap; }
+.legend span { margin-right: 10px; font-size: 12px; }
+audio { width: 100%; }
